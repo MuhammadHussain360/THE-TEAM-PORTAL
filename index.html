@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Trident Digital – Team Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --sf: #fff;
+            --tx: #1b2433;
+            --mu: #5d6879;
+            --ln: #e1e5eb;
+            --pr: #1f3a5f;
+            --ac: #b8893b;
+            --op: #fff;
+            --sh: 0 1px 3px rgba(20, 30, 50, .08);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        [data-p="2"] {
+            --bg: #f4f7f5;
+            --pr: #14634a;
+            --ac: #6b7a8f
+        }
+
+        [data-p="3"] {
+            --bg: #f8f5f1;
+            --pr: #7a1f35;
+            --ac: #a07a45
+        }
+
+        [data-p="4"] {
+            --bg: #f3f8f9;
+            --pr: #0f6b78;
+            --ac: #d9644a
+        }
+
+        :root[data-theme=dark] {
+            --bg: #1c2431;
+            --sf: #252f3f;
+            --tx: #e8ecf2;
+            --mu: #a3adbd;
+            --ln: #364256;
+            --pr: #7fa6d6;
+            --ac: #d9ad63;
+            --op: #10161f;
+            --sh: none;
+            color-scheme: dark
+        }
+
+        :root[data-theme=dark][data-p="2"] {
+            --bg: #1b2a26;
+            --sf: #24362f;
+            --ln: #355046;
+            --pr: #5cc79a;
+            --ac: #9fb0c4
+        }
+
+        :root[data-theme=dark][data-p="3"] {
+            --bg: #2a2025;
+            --sf: #35292f;
+            --ln: #523f48;
+            --pr: #e08ba0;
+            --ac: #d2b17c
+        }
+
+        :root[data-theme=dark][data-p="4"] {
+            --bg: #172a2e;
+            --sf: #20373c;
+            --ln: #2f4e55;
+            --pr: #5fcad9;
+            --ac: #f09479
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme]) {
+                --bg: #1c2431;
+                --sf: #252f3f;
+                --tx: #e8ecf2;
+                --mu: #a3adbd;
+                --ln: #364256;
+                --pr: #7fa6d6;
+                --ac: #d9ad63;
+                --op: #10161f
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            height: 100%;
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            font: 15px/1.65 Inter, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--tx);
+            min-height: 100%;
+            transition: background .3s, color .3s
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--sf);
+            z-index: 30
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.25;
+            font-weight: 700
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 46px)
+        }
+
+        h2 {
+            font-size: clamp(24px, 3.4vw, 32px);
+            margin-bottom: 8px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 6px
+        }
+
+        p {
+            color: var(--mu)
+        }
+
+        a {
+            color: var(--pr)
+        }
+
+        .w {
+            max-width: 1120px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        .g {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+        }
+
+        .c {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: var(--sh);
+            transition: transform .2s, border-color .2s, box-shadow .2s
+        }
+
+        .c:hover {
+            transform: translateY(-3px);
+            border-color: var(--pr);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08)
+        }
+
+        .b {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            background: var(--pr);
+            color: var(--op);
+            font: 600 14px Inter, sans-serif;
+            border: 1px solid var(--pr);
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity .2s, background .2s
+        }
+
+        .b:hover {
+            opacity: .88
+        }
+
+        .b.o {
+            background: none;
+            color: var(--pr)
+        }
+
+        .b.o:hover {
+            background: var(--pr);
+            color: var(--op);
+            opacity: 1
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--ac);
+            outline-offset: 2px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            background: var(--sf);
+            border-bottom: 1px solid var(--ln);
+            z-index: 20
+        }
+
+        .hd {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 64px
+        }
+
+        .logo {
+            font: 700 20px 'Playfair Display', Georgia, serif;
+            color: var(--tx);
+            text-decoration: none;
+            margin-right: auto
+        }
+
+        .logo i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--ac);
+            border-radius: 50%;
+            margin-right: 8px
+        }
+
+        nav {
+            display: flex;
+            gap: 4px
+        }
+
+        #nv {
+            max-width: 1160px;
+            margin: auto;
+            padding: 5px 20px;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+            scrollbar-color: var(--ln) transparent
+        }
+
+        #nv a {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: var(--mu);
+            text-decoration: none;
+            font-weight: 500;
+            transition: .2s
+        }
+
+        #nv a:hover {
+            color: var(--tx);
+            background: var(--bg)
+        }
+
+        #nv a.on {
+            color: var(--pr);
+            background: var(--bg);
+            box-shadow: inset 0 -2px var(--ac)
+        }
+
+        .nav-shell {
+            border-top: 1px solid var(--ln)
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto
+        }
+
+        .palette-control {
+            position: relative
+        }
+
+        .palette-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 38px;
+            padding: 6px 11px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--sf);
+            color: var(--tx);
+            cursor: pointer;
+            font: 500 13px Inter, sans-serif
+        }
+
+        .palette-trigger:hover,
+        .palette-trigger[aria-expanded=true] {
+            border-color: var(--pr)
+        }
+
+        .palette-arrow {
+            color: var(--mu);
+            font-size: 15px;
+            transition: transform .2s
+        }
+
+        .palette-trigger[aria-expanded=true] .palette-arrow {
+            transform: rotate(180deg)
+        }
+
+        .palette-preview {
+            display: flex;
+            width: 27px;
+            height: 18px;
+            overflow: hidden;
+            border: 1px solid var(--ln);
+            border-radius: 5px
+        }
+
+        .palette-preview i {
+            flex: 1
+        }
+
+        .palette-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: min(390px, calc(100vw - 28px));
+            padding: 16px;
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: var(--sf);
+            box-shadow: 0 18px 50px rgba(10, 18, 30, .2);
+            z-index: 50
+        }
+
+        .palette-menu[hidden] {
+            display: none
+        }
+
+        .palette-menu h3 {
+            font: 600 12px Inter, sans-serif;
+            color: var(--mu);
+            margin: 0 0 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px
+        }
+
+        .palette-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            padding: 7px 5px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--tx);
+            cursor: pointer;
+            text-align: left;
+            font: 500 11px Inter, sans-serif
+        }
+
+        .palette-option:hover,
+        .palette-option[aria-pressed=true] {
+            border-color: var(--pr);
+            background: var(--bg)
+        }
+
+        .palette-option span:last-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .palette-swatch {
+            flex: 0 0 22px;
+            height: 22px;
+            border: 1px solid rgba(100, 110, 125, .25);
+            border-radius: 50%
+        }
+
+        .effect-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-top: 14px
+        }
+
+        .effect-option {
+            min-height: 36px;
+            padding: 6px;
+            border: 1px solid var(--ln);
+            border-radius: 7px;
+            background: var(--sf);
+            color: var(--mu);
+            cursor: pointer;
+            font: 500 11px Inter, sans-serif
+        }
+
+        .effect-option:hover,
+        .effect-option[aria-pressed=true] {
+            border-color: var(--pr);
+            color: var(--pr);
+            background: var(--bg)
+        }
+
+        :root[data-effect="glass"] header,
+        :root[data-effect="glass"] .palette-menu {
+            background: rgba(255, 255, 255, .76);
+            backdrop-filter: blur(22px) saturate(155%);
+            -webkit-backdrop-filter: blur(22px) saturate(155%)
+        }
+
+        :root[data-theme="dark"][data-effect="glass"] header,
+        :root[data-theme="dark"][data-effect="glass"] .palette-menu {
+            background: rgba(28, 36, 49, .78)
+        }
+
+        :root[data-effect="glass"] .c {
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%)
+        }
+
+        :root[data-theme="dark"][data-effect="glass"] .c {
+            background: rgba(37, 47, 63, .76)
+        }
+
+        :root[data-effect="glass"] body {
+            background:
+                radial-gradient(ellipse at 8% 10%, rgba(127, 166, 214, .18), transparent 34%),
+                radial-gradient(ellipse at 88% 34%, rgba(184, 137, 59, .12), transparent 32%),
+                var(--bg);
+            background-attachment: fixed
+        }
+
+        :root[data-theme="dark"][data-effect="glass"] body {
+            background:
+                radial-gradient(ellipse at 8% 10%, rgba(89, 143, 205, .2), transparent 35%),
+                radial-gradient(ellipse at 88% 34%, rgba(197, 138, 72, .12), transparent 32%),
+                var(--bg);
+            background-attachment: fixed
+        }
+
+        :root[data-effect="ember"] header,
+        :root[data-effect="ember"] .palette-menu,
+        :root[data-effect="ember"] .c {
+            background: rgba(255, 247, 235, .76);
+            border-color: rgba(184, 112, 58, .34);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            box-shadow: 0 12px 34px rgba(142, 77, 35, .12)
+        }
+
+        :root[data-effect="ember"] body {
+            background:
+                radial-gradient(ellipse at 10% 8%, rgba(216, 143, 88, .18), transparent 34%),
+                radial-gradient(ellipse at 88% 42%, rgba(181, 91, 56, .12), transparent 32%),
+                var(--bg);
+            background-attachment: fixed
+        }
+
+        :root[data-theme="dark"][data-effect="ember"] header,
+        :root[data-theme="dark"][data-effect="ember"] .palette-menu,
+        :root[data-theme="dark"][data-effect="ember"] .c {
+            background: rgba(49, 37, 35, .82);
+            border-color: rgba(217, 139, 86, .32);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .18)
+        }
+
+        :root[data-theme="dark"][data-effect="ember"] body {
+            background:
+                radial-gradient(ellipse at 10% 8%, rgba(178, 100, 66, .18), transparent 34%),
+                radial-gradient(ellipse at 88% 42%, rgba(180, 90, 58, .12), transparent 32%),
+                var(--bg);
+            background-attachment: fixed
+        }
+
+        .ib {
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            color: var(--tx);
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        .ib:hover {
+            border-color: var(--pr)
+        }
+
+        .view {
+            padding: 44px 0 64px;
+            animation: in .35s ease
+        }
+
+        .view[hidden] {
+            display: none
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .sec {
+            margin-top: 52px
+        }
+
+        .sec>p {
+            max-width: 640px;
+            margin-bottom: 22px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 36px;
+            align-items: center
+        }
+
+        @media(max-width:820px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin: 14px 0 22px;
+            max-width: 540px
+        }
+
+        .hero .b {
+            margin-right: 8px
+        }
+
+        .st {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .st b {
+            display: block;
+            font: 700 32px 'Playfair Display', serif;
+            color: var(--pr)
+        }
+
+        .st span {
+            color: var(--mu);
+            font-size: 13px
+        }
+
+        .ic {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+            border: 1px solid var(--ln)
+        }
+
+        .more {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--pr)
+        }
+
+        .more:hover {
+            text-decoration: underline
+        }
+
+        button.more {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font: 600 14px Inter, sans-serif
+        }
+
+        .av {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--pr);
+            color: var(--op);
+            display: grid;
+            place-items: center;
+            font: 700 22px 'Playfair Display', serif;
+            margin-bottom: 12px
+        }
+
+        .tg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0
+        }
+
+        .tg span {
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            color: var(--mu)
+        }
+
+        .lk {
+            display: flex;
+            gap: 12px;
+            font-size: 14px
+        }
+
+        .bar {
+            margin-bottom: 14px
+        }
+
+        .bar div {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 4px
+        }
+
+        .bar u {
+            display: block;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            overflow: hidden
+        }
+
+        .bar u i {
+            display: block;
+            height: 100%;
+            background: var(--pr);
+            width: 0;
+            transition: width 1s ease
+        }
+
+        svg text {
+            fill: var(--mu);
+            font: 11px Inter, sans-serif
+        }
+
+        .ch {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .ch button {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            color: var(--tx);
+            cursor: pointer;
+            font: 500 13px Inter, sans-serif;
+            transition: .2s
+        }
+
+        .ch button:hover {
+            border-color: var(--pr)
+        }
+
+        .ch button.on {
+            background: var(--pr);
+            color: var(--op);
+            border-color: var(--pr)
+        }
+
+        .th {
+            height: 130px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            display: grid;
+            place-items: center;
+            font: 700 30px 'Playfair Display', serif;
+            color: var(--op);
+            transition: filter .2s
+        }
+
+        .c:hover .th {
+            filter: brightness(1.1)
+        }
+
+        .pj {
+            cursor: pointer
+        }
+
+        .bd {
+            font-size: 12px;
+            color: var(--ac);
+            font-weight: 600
+        }
+
+        dialog {
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: var(--sf);
+            color: var(--tx);
+            padding: 28px;
+            max-width: 480px;
+            width: calc(100% - 32px);
+            margin: auto
+        }
+
+        dialog::backdrop {
+            background: rgba(15, 20, 30, .5)
+        }
+
+        dialog .b {
+            margin-top: 14px
+        }
+
+        .cb {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            background: var(--pr);
+            color: var(--op);
+            font: 700 18px 'Playfair Display', serif;
+            margin-bottom: 12px
+        }
+
+        .pl {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .pl span {
+            padding: 8px 16px;
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            background: var(--sf);
+            font-weight: 500;
+            transition: .2s
+        }
+
+        .pl span:hover {
+            border-color: var(--ac);
+            color: var(--pr)
+        }
+
+        .ct {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px
+        }
+
+        @media(max-width:820px) {
+            .ct {
+                grid-template-columns: 1fr
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            margin: 12px 0 4px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--tx);
+            font: inherit
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--pr);
+            outline: none
+        }
+
+        .ok {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-left: 3px solid var(--pr);
+            background: var(--bg)
+        }
+
+        .err {
+            color: #c0392b;
+            font-size: 13px
+        }
+
+        details {
+            border-bottom: 1px solid var(--ln);
+            padding: 12px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        details p {
+            margin-top: 8px
+        }
+
+        .sp {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .sp b {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--pr);
+            color: var(--op);
+            display: grid;
+            place-items: center;
+            font-size: 13px
+        }
+
+        footer {
+            background: var(--sf);
+            border-top: 1px solid var(--ln);
+            padding: 40px 0 24px;
+            margin-top: 20px
+        }
+
+        .fg {
+            display: grid;
+            gap: 28px;
+            grid-template-columns: 2fr 1fr 1.5fr
+        }
+
+        @media(max-width:700px) {
+            .fg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        footer h3 {
+            font-size: 16px
+        }
+
+        footer a {
+            display: block;
+            color: var(--mu);
+            text-decoration: none;
+            margin: 4px 0
+        }
+
+        footer a:hover {
+            color: var(--pr)
+        }
+
+        .cp {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--ln);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--mu)
+        }
+
+        #ld {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            transition: opacity .6s, visibility .6s
+        }
+
+        #ld.x {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        #ld div {
+            font: 700 clamp(32px, 7vw, 56px) 'Playfair Display', Georgia, serif;
+            color: var(--pr);
+            letter-spacing: .04em
+        }
+
+        #ld span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(14px);
+            animation: l .5s forwards
+        }
+
+        #ld p {
+            height: 3px;
+            width: 0;
+            background: var(--ac);
+            margin: 14px auto 0;
+            animation: w 1.4s .3s forwards
+        }
+
+        @keyframes l {
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes w {
+            to {
+                width: 100%
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation-duration: .01s !important;
+                transition: none !important
+            }
+        }
+
+        .skip {
+            position: fixed;
+            left: 16px;
+            top: -60px;
+            z-index: 120;
+            padding: 10px 14px;
+            background: var(--sf);
+            color: var(--tx);
+            border: 1px solid var(--ln);
+            border-radius: 6px
+        }
+
+        .skip:focus {
+            top: 16px
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0
+        }
+
+        .eyebrow {
+            color: var(--ac);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .hero h1 {
+            max-width: 700px
+        }
+
+        .hero .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border: 1px solid var(--ln);
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--mu);
+            margin-bottom: 12px
+        }
+
+        .availability i {
+            width: 8px;
+            height: 8px;
+            background: #39956d;
+            border-radius: 50%
+        }
+
+        .trust-row,
+        .toolbar,
+        .toolbar-group,
+        .planner-actions,
+        .step-indicator,
+        .inline-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .trust-row {
+            margin-top: 20px;
+            color: var(--mu);
+            font-size: 13px
+        }
+
+        .trust-row span {
+            padding: 5px 10px;
+            border: 1px solid var(--ln);
+            border-radius: 999px;
+            background: var(--sf)
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px
+        }
+
+        .section-head p {
+            margin: 0
+        }
+
+        .statline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1px;
+            overflow: hidden;
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            background: var(--ln)
+        }
+
+        .statline div {
+            background: var(--sf);
+            padding: 18px
+        }
+
+        .statline strong {
+            display: block;
+            color: var(--pr);
+            font: 700 25px 'Playfair Display', Georgia, serif
+        }
+
+        .statline span {
+            color: var(--mu);
+            font-size: 12px
+        }
+
+        .quote {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .quote blockquote {
+            font-size: 16px;
+            line-height: 1.7
+        }
+
+        .quote footer {
+            padding: 0;
+            border: 0;
+            margin: auto 0 0;
+            background: transparent;
+            font-size: 13px
+        }
+
+        .quote footer strong {
+            color: var(--tx)
+        }
+
+        .notice {
+            border-left: 3px solid var(--ac);
+            background: var(--sf);
+            color: var(--mu);
+            padding: 12px 16px;
+            font-size: 13px
+        }
+
+        .toolbar {
+            justify-content: space-between;
+            margin: 18px 0
+        }
+
+        .toolbar-group {
+            flex: 1 1 220px
+        }
+
+        .toolbar .search {
+            flex: 1 1 250px;
+            max-width: 420px
+        }
+
+        .toolbar select {
+            width: auto;
+            min-width: 150px
+        }
+
+        .icon-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 11px;
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            color: var(--tx);
+            border-radius: 6px;
+            cursor: pointer;
+            font: 500 13px Inter, sans-serif
+        }
+
+        .icon-action:hover,
+        .icon-action[aria-pressed=true] {
+            border-color: var(--ac);
+            color: var(--pr)
+        }
+
+        .pj {
+            position: relative;
+            transition: opacity .2s, transform .2s
+        }
+
+        .pj .save-project {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 1;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .55);
+            color: #fff;
+            background: rgba(15, 20, 30, .28);
+            cursor: pointer;
+            font-size: 18px
+        }
+
+        .pj .save-project[aria-pressed=true] {
+            color: #ffe083;
+            background: rgba(15, 20, 30, .62)
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--mu);
+            margin-top: 10px
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 32px;
+            text-align: center;
+            border: 1px dashed var(--ln);
+            border-radius: 10px;
+            color: var(--mu)
+        }
+
+        .modal-close {
+            float: right;
+            margin: -10px -8px 8px 10px
+        }
+
+        .case-grid,
+        .two-col,
+        .estimate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .case-grid .c,
+        .estimate-grid .c {
+            padding: 16px
+        }
+
+        .case-grid h4,
+        .estimate-grid h4 {
+            font-size: 13px;
+            margin-bottom: 4px
+        }
+
+        .metric-card strong {
+            display: block;
+            color: var(--pr);
+            font: 700 24px 'Playfair Display', Georgia, serif
+        }
+
+        .planner-shell {
+            max-width: 820px;
+            margin-top: 24px
+        }
+
+        .step-indicator {
+            margin: 20px 0;
+            gap: 6px
+        }
+
+        .step-indicator span {
+            flex: 1 1 110px;
+            padding: 9px 10px;
+            border-bottom: 2px solid var(--ln);
+            color: var(--mu);
+            font-size: 12px
+        }
+
+        .step-indicator span.current {
+            border-color: var(--ac);
+            color: var(--tx);
+            font-weight: 700
+        }
+
+        .planner-step[hidden] {
+            display: none
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin: 16px 0
+        }
+
+        .choice {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            background: var(--bg)
+        }
+
+        .choice:focus-within {
+            border-color: var(--pr);
+            box-shadow: inset 0 0 0 1px var(--pr)
+        }
+
+        .choice input {
+            width: auto;
+            margin-top: 5px
+        }
+
+        .choice strong {
+            display: block;
+            font-size: 14px
+        }
+
+        .choice small {
+            display: block;
+            color: var(--mu);
+            line-height: 1.45
+        }
+
+        .planner-actions {
+            justify-content: space-between;
+            margin-top: 22px
+        }
+
+        .planner-result {
+            padding: 20px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--bg);
+            margin-top: 18px
+        }
+
+        .planner-result strong {
+            color: var(--pr)
+        }
+
+        .form-note {
+            font-size: 12px;
+            margin-top: 5px
+        }
+
+        .meter {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            overflow: hidden;
+            margin: 8px 0
+        }
+
+        .meter i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--pr);
+            transition: width .2s
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            max-width: min(420px, calc(100vw - 40px));
+            padding: 12px 16px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--sf);
+            color: var(--tx);
+            box-shadow: var(--sh);
+            z-index: 150;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: .2s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none
+        }
+
+        #cmd {
+            max-width: 600px
+        }
+
+        #cmd input {
+            margin: 10px 0
+        }
+
+        #cmd-results {
+            display: grid;
+            gap: 6px;
+            max-height: 55vh;
+            overflow-y: auto
+        }
+
+        .cmd-item {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--tx);
+            text-align: left;
+            padding: 10px;
+            cursor: pointer;
+            font: inherit
+        }
+
+        .cmd-item:hover,
+        .cmd-item:focus-visible {
+            background: var(--bg);
+            border-color: var(--ln)
+        }
+
+        .cmd-item small {
+            color: var(--mu)
+        }
+
+        @media(max-width:700px) {
+
+            .case-grid,
+            .two-col,
+            .estimate-grid {
+                grid-template-columns: 1fr
+            }
+
+            .toolbar select {
+                flex: 1
+            }
+
+            .hero .b {
+                margin-bottom: 8px
+            }
+
+            .trust-row {
+                gap: 6px
+            }
+
+            .hero .availability {
+                margin-top: 8px
+            }
+        }
+
+        @media(max-width:600px) {
+            .hd {
+                gap: 8px;
+                min-height: 58px
+            }
+
+            .logo {
+                font-size: 17px
+            }
+
+            .header-controls {
+                gap: 6px
+            }
+
+            #cmd-open {
+                display: none
+            }
+
+            .palette-label {
+                display: none
+            }
+
+            .palette-trigger {
+                gap: 5px;
+                padding: 5px 7px
+            }
+
+            #nv {
+                padding: 5px 10px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="ld" aria-hidden="true">
+        <div id="ldn"></div>
+        <p></p>
+    </div>
+    <header>
+        <div class="w hd">
+            <a class="logo" href="#home"><i></i><span class="cn"></span></a>
+            <div class="header-controls">
+                <div class="palette-control" id="palette-control">
+                    <button class="palette-trigger" id="palette-toggle" type="button" aria-expanded="false"
+                        aria-controls="palette-menu" aria-label="Open palette and visual effects">
+                        <span class="palette-arrow" aria-hidden="true">⌄</span>
+                        <span class="palette-preview" id="palette-preview" aria-hidden="true"></span>
+                        <span class="palette-label">Palette &amp; effects</span>
+                    </button>
+                    <div class="palette-menu" id="palette-menu" hidden>
+                        <h3>Choose a palette</h3>
+                        <div class="palette-grid" id="pal" role="group" aria-label="Colour palette"></div>
+                        <h3 style="margin-top:14px">Surface effect</h3>
+                        <div class="effect-options" id="effects" role="group" aria-label="Surface effect"></div>
+                    </div>
+                </div>
+                <button class="ib" id="cmd-open" aria-label="Open quick navigation"
+                    title="Quick navigation (Ctrl or Cmd + K)">⌕</button>
+                <button class="ib" id="tm" aria-label="Switch light or dark theme">☾</button>
+            </div>
+        </div>
+        <div class="nav-shell">
+            <nav id="nv" aria-label="Main"></nav>
+        </div>
+    </header>
+
+    <main class="w" id="main">
+        <section class="view" id="home">
+            <div class="hero">
+                <div>
+                    <div class="eyebrow">Independent digital studio · Remote worldwide</div>
+                    <div class="availability"><i aria-hidden="true"></i>Taking on select projects</div>
+                    <h1>Design, development and growth from one small, dependable team.</h1>
+                    <p>We are three specialists who take on freelance projects end to end: websites, applications,
+                        games, stores and marketing. Browse our work, check our certifications, then hire us directly.
+                    </p>
+                    <a class="b" href="#portfolio">View portfolio</a><a class="b o" href="#hire">Hire our team</a>
+                    <div class="trust-row" aria-label="Studio capabilities">
+                        <span>Product thinking</span><span>Accessible by default</span><span>Clear ownership</span>
+                    </div>
+                </div>
+                <div class="c st">
+                    <div><b data-n="120" data-s="+">0</b><span>Projects delivered</span></div>
+                    <div><b data-n="64" data-s="+">0</b><span>Happy clients</span></div>
+                    <div><b data-n="12">0</b><span>Platform certifications</span></div>
+                    <div><b data-n="98" data-s="%">0</b><span>Client satisfaction</span></div>
+                </div>
+            </div>
+            <div class="sec">
+                <div class="statline" aria-label="Studio at a glance">
+                    <div><strong>01</strong><span>Small senior team</span></div>
+                    <div><strong>End to end</strong><span>Design through launch</span></div>
+                    <div><strong>Async-first</strong><span>Clear, written updates</span></div>
+                    <div><strong>Yours</strong><span>Source, files and accounts</span></div>
+                </div>
+            </div>
+            <p class="form-note">This page includes sample metrics, credentials, contact details, project descriptions,
+                and testimonial copy. Verify every claim and replace all placeholders before publishing.</p>
+            <div class="sec">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Selected work</div>
+                        <h2>Outcomes built around real goals</h2>
+                    </div>
+                    <a class="more" href="#portfolio">Explore case studies →</a>
+                </div>
+                <div class="g" id="featured-projects"></div>
+            </div>
+            <div class="sec">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">A good working relationship</div>
+                        <h2>What clients can expect</h2>
+                    </div>
+                </div>
+                <div class="g" id="testimonials"></div>
+                <p class="form-note">The quotes shown here are example copy for this template. Replace with approved
+                    client testimonials before publishing.</p>
+            </div>
+            <div class="sec">
+                <h2>Performance at a glance</h2>
+                <p>Sample figures for illustration. Replace them in the data section of the script.</p>
+                <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+                    <div class="c">
+                        <h3>Projects delivered per year</h3>
+                        <div id="c1"></div>
+                    </div>
+                    <div class="c">
+                        <h3>Work by service area</h3>
+                        <div id="c2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sec">
+                <h2>How we work</h2>
+                <p>A clear process keeps timelines and budgets predictable.</p>
+                <div class="c" id="pr"></div>
+            </div>
+            <div class="sec">
+                <h2>Platforms we work on</h2>
+                <div class="pl" id="pf"></div>
+            </div>
+            <div class="sec">
+                <div class="c two-col">
+                    <div>
+                        <div class="eyebrow">Have a brief?</div>
+                        <h2>Turn a rough idea into a practical plan.</h2>
+                        <p>Use the project planner to map scope, priorities and a planning range before you book a call.
+                        </p>
+                    </div>
+                    <div class="inline-actions"><a class="b" href="#planner">Plan a project</a><a class="b o"
+                            href="#process">See how we work</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="team" hidden>
+            <h2>Meet the team</h2>
+            <p>Three people, one shared standard: clear communication, clean work, delivery on time.</p>
+            <div class="g" id="tg"></div>
+            <div class="sec">
+                <h2>Core skills</h2>
+                <div class="c" id="sk"></div>
+            </div>
+            <div class="sec">
+                <h2>What we value</h2>
+                <div class="g" id="va"></div>
+            </div>
+        </section>
+
+        <section class="view" id="services" hidden>
+            <h2>Services</h2>
+            <p>Every service can be booked on its own or combined into a single project.</p>
+            <div class="g" id="sv"></div>
+        </section>
+
+        <section class="view" id="portfolio" hidden>
+            <h2>Portfolio</h2>
+            <p>Search by project, capability or technology. Save work you want to discuss.</p>
+            <div class="notice" style="margin-top:14px">The project names and descriptions below are illustrative
+                template content. Replace them with verified case studies, approved client names, and measured outcomes
+                before launch.</div>
+            <div class="toolbar" aria-label="Portfolio controls">
+                <div class="toolbar-group">
+                    <label class="sr-only" for="portfolio-search">Search projects</label>
+                    <input class="search" id="portfolio-search" type="search" placeholder="Search projects or tools">
+                    <label class="sr-only" for="portfolio-sort">Sort projects</label>
+                    <select id="portfolio-sort" aria-label="Sort projects">
+                        <option value="featured">Featured first</option>
+                        <option value="az">Name A–Z</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+                <button class="icon-action" id="saved-toggle" aria-pressed="false">☆ Saved <span
+                        id="saved-count">0</span></button>
+            </div>
+            <div class="ch" id="fl"></div>
+            <div class="g" id="pg" aria-live="polite"></div>
+            <dialog id="dg" aria-labelledby="project-title"></dialog>
+        </section>
+
+        <section class="view" id="process" hidden>
+            <div class="eyebrow">A thoughtful delivery process</div>
+            <h2>Predictable, transparent, and built for collaboration.</h2>
+            <p>Every engagement has clear owners, review points and a handover plan. We adapt the depth of each phase to
+                fit the project.</p>
+            <div class="g sec" id="process-details"></div>
+            <div class="sec">
+                <h2>Quality gates</h2>
+                <div class="g" id="quality-gates"></div>
+            </div>
+            <div class="sec">
+                <div class="notice">We agree scope, milestones, acceptance criteria and access requirements in writing
+                    before implementation begins. No hidden handoffs or surprise retainers.</div>
+            </div>
+            <div class="sec"><a class="b" href="#planner">Build a project brief</a></div>
+        </section>
+
+        <section class="view" id="planner" hidden>
+            <div class="eyebrow">A useful first draft, not a binding quote</div>
+            <h2>Project planner</h2>
+            <p>Tell us what you are considering. Your answers stay in this browser until you choose to download or send
+                the brief.</p>
+            <div class="c planner-shell">
+                <div class="step-indicator" id="planner-indicator" aria-label="Planner progress"></div>
+                <form id="planner-form">
+                    <section class="planner-step" data-step="0">
+                        <h3>What are you building?</h3>
+                        <p>Choose the closest starting point. We can refine it together.</p>
+                        <div class="choice-grid" id="planner-services"></div>
+                        <label for="planner-name">Working title</label>
+                        <input id="planner-name" maxlength="80" placeholder="e.g. Customer onboarding refresh">
+                    </section>
+                    <section class="planner-step" data-step="1" hidden>
+                        <h3>What should the first release include?</h3>
+                        <p>Select the outcomes that matter most. You can change these later.</p>
+                        <div class="choice-grid" id="planner-features"></div>
+                    </section>
+                    <section class="planner-step" data-step="2" hidden>
+                        <h3>What constraints should we plan for?</h3>
+                        <div class="two-col">
+                            <div><label for="planner-timeline">Preferred timeline</label><select id="planner-timeline">
+                                    <option value="flexible">Flexible / exploring</option>
+                                    <option value="1">About 4–6 weeks</option>
+                                    <option value="2">About 2–3 months</option>
+                                    <option value="3">More than 3 months</option>
+                                    <option value="rush">As soon as possible</option>
+                                </select></div>
+                            <div><label for="planner-budget">Planning budget</label><select id="planner-budget">
+                                    <option value="unknown">Not sure yet</option>
+                                    <option value="1">Under $5,000</option>
+                                    <option value="2">$5,000–$15,000</option>
+                                    <option value="3">$15,000–$40,000</option>
+                                    <option value="4">$40,000+</option>
+                                </select></div>
+                        </div>
+                        <label for="planner-context">Anything else we should know?</label>
+                        <textarea id="planner-context" rows="4" maxlength="1200"
+                            placeholder="Audience, existing tools, launch date, or a challenge you want to solve"></textarea>
+                    </section>
+                    <section class="planner-step" data-step="3" hidden>
+                        <h3>Your project brief</h3>
+                        <p>Review your selections and create a shareable local brief.</p>
+                        <div id="planner-summary" class="planner-result" aria-live="polite"></div>
+                        <div class="estimate-grid" id="planner-estimate"></div>
+                    </section>
+                    <div class="planner-actions">
+                        <button type="button" class="b o" id="planner-back">Back</button>
+                        <span id="planner-step-label" aria-live="polite"></span>
+                        <button type="button" class="b" id="planner-next">Continue</button>
+                    </div>
+                </form>
+                <div class="inline-actions" style="margin-top:16px">
+                    <button class="icon-action" type="button" id="planner-save">Save draft on this device</button>
+                    <button class="icon-action" type="button" id="planner-download">Download brief</button>
+                    <a class="icon-action" id="planner-email" href="#hire">Continue to enquiry</a>
+                </div>
+                <p class="form-note">Planning ranges are indicative only, based on the selected scope, and are not an
+                    offer or quote. Final scope and fees require a written proposal.</p>
+            </div>
+        </section>
+
+        <section class="view" id="certs" hidden>
+            <h2>Certifications</h2>
+            <p>Credentials across the platforms our clients rely on. Edit the list and verification links to match your
+                real certificates.</p>
+            <div class="g" id="cg"></div>
+        </section>
+
+        <section class="view" id="hire" hidden>
+            <h2>Hire us</h2>
+            <p>Tell us about your project or the role you need filled. We reply within one business day.</p>
+            <div class="ct">
+                <form class="c" id="fm" novalidate>
+                    <label for="n">Full name</label><input id="n" required>
+                    <label for="e">Email</label><input id="e" type="email" required>
+                    <label for="t">I would like to</label><select id="t">
+                        <option>Start a new project</option>
+                        <option>Hire a team member</option>
+                        <option>Discuss a partnership</option>
+                    </select>
+                    <label for="bu">Budget</label><select id="bu">
+                        <option>Under $1,000</option>
+                        <option>$1,000 – $5,000</option>
+                        <option>$5,000 – $20,000</option>
+                        <option>$20,000+</option>
+                    </select>
+                    <label for="m">Project details</label><textarea id="m" rows="5" minlength="20" maxlength="3000"
+                        required aria-describedby="message-count"></textarea>
+                    <div class="form-note" id="message-count">0 / 3000 characters · Please share at least 20 characters.
+                    </div>
+                    <label class="choice" style="margin-top:12px"><input id="privacy-consent" type="checkbox"
+                            required><span><strong>Consent to be contacted</strong><small>We will use these details only
+                                to respond to this enquiry.</small></span></label>
+                    <p class="form-note">Your enquiry draft is saved in this browser. Sending opens your configured
+                        email app; nothing is sent to a server from this page.</p>
+                    <div class="err" id="er" role="alert"></div><button class="b" style="margin-top:14px">Continue to
+                        email</button>
+                    <button class="icon-action" type="button" id="clear-draft" style="margin:14px 0 0 8px">Clear saved
+                        draft</button>
+                    <div class="ok" id="ok">Your email app should open with the request. Send the message there to
+                        complete the
+                        enquiry.</div>
+                </form>
+                <div>
+                    <div class="c">
+                        <h3>Contact details</h3>
+                        <p>Email: hello@example.com<br>Phone: +00 000 0000000<br>Location: Remote, worldwide<br>Hours:
+                            Mon–Sat, 9:00–18:00</p>
+                        <div class="lk" style="margin-top:12px"><a class="soon" href="#">LinkedIn</a><a class="soon"
+                                href="#">Upwork</a><a class="soon" href="#">Fiverr</a><a class="soon"
+                                href="#">GitHub</a></div>
+                    </div>
+                    <div class="c" style="margin-top:18px">
+                        <h3>Engagement models</h3>
+                        <p><b>Fixed price</b> for defined projects.<br><b>Hourly</b> for flexible support.<br><b>Monthly
+                                retainer</b> for ongoing work.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="sec">
+                <h2>Frequently asked questions</h2>
+                <div id="fq"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="w">
+            <div class="fg">
+                <div>
+                    <h3 class="cn"></h3>
+                    <p>A freelance team of designers, developers and marketers building reliable digital products for
+                        clients worldwide.</p>
+                </div>
+                <div>
+                    <h3>Explore</h3><span id="fn"></span>
+                </div>
+                <div>
+                    <h3>Contact</h3><a href="mailto:hello@example.com">hello@example.com</a><a>+00 000 0000000</a><a
+                        class="soon" href="#">LinkedIn</a><a class="soon" href="#">Upwork</a>
+                </div>
+            </div>
+            <div class="cp"><span>© <span id="yr"></span> <span class="cn"></span>. All rights reserved.</span><span><a
+                        class="soon" href="#" style="display:inline">Privacy</a> · <a class="soon" href="#"
+                        style="display:inline">Terms</a> · <a href="#home" style="display:inline">Back to top</a></span>
+            </div>
+        </div>
+    </footer>
+    <dialog id="cmd" aria-labelledby="cmd-title">
+        <div class="inline-actions" style="justify-content:space-between">
+            <h3 id="cmd-title">Quick navigation</h3><button class="ib" id="cmd-close"
+                aria-label="Close quick navigation">×</button>
+        </div>
+        <label class="sr-only" for="cmd-search">Search pages and projects</label>
+        <input id="cmd-search" type="search" placeholder="Search pages and projects…">
+        <div id="cmd-results"></div>
+        <p class="form-note">Tip: press Escape to close.</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+        const NAME = "Trident Digital";
+        const TABS = [["home", "Home"], ["team", "Team"], ["services", "Services"], ["portfolio", "Portfolio"], ["certs", "Certifications"], ["planner", "Project"], ["hire", "Hire us"]];
+        const PAL = [
+            ["Navy & gold", "#1f3a5f", "#b8893b", "#7fa6d6", "#d9ad63"],
+            ["Emerald", "#14634a", "#6b7a8f", "#5cc79a", "#9fb0c4"],
+            ["Burgundy", "#7a1f35", "#a07a45", "#e08ba0", "#d2b17c"],
+            ["Teal & coral", "#0f6b78", "#d9644a", "#5fcad9", "#f09479"],
+            ["Violet", "#533c83", "#c2a1dd", "#b9a2ff", "#e7c2ff"],
+            ["Cobalt", "#244db4", "#4fb3bf", "#8fb0ff", "#73d5dd"],
+            ["Forest", "#315b3b", "#a6a84f", "#8acb91", "#ced67a"],
+            ["Terracotta", "#9b4d34", "#d2a06b", "#f0a27f", "#f0cc91"],
+            ["Rose", "#9b3c64", "#4a4652", "#f48fb1", "#c5b6d2"],
+            ["Ocean mist", "#176b87", "#91c9c4", "#68d0e7", "#b5ece3"],
+            ["Plum & copper", "#61375f", "#bb704f", "#d99ad3", "#f2a378"],
+            ["Charcoal lime", "#303a39", "#94b73d", "#b1c987", "#d2e688"],
+            ["Indigo amber", "#343e8a", "#dc9a39", "#9da9ff", "#ffd078"],
+            ["Sage", "#617c63", "#d4c6a5", "#a8c9a0", "#e4d6ae"],
+            ["Ruby blush", "#9c2f46", "#e8a0a8", "#ff8294", "#f6b7c0"],
+            ["Arctic", "#3c72a8", "#a6d9e8", "#91caff", "#c6f0ff"],
+            ["Midnight teal", "#163e46", "#4bb3a6", "#71d5ca", "#7db8b3"],
+            ["Amber espresso", "#81511e", "#d7a345", "#e9b86d", "#f5d490"],
+            ["Lilac mint", "#715a9a", "#62a78b", "#baa2ed", "#91ddba"],
+            ["Graphite", "#454e59", "#a5afb8", "#bac8d6", "#e0c58f"]
+        ];
+        const EFFECTS = [["solid", "Clean"], ["glass", "iOS glass"], ["ember", "Ember glass"]];
+        const TEAM = [["Muhammad Saad", "Lead Developer", "Builds fast, secure web and mobile applications and manages cloud hosting.", ["JavaScript", "React", "Node.js", "AWS"]],
+        ["Muhammad Hussain", "Design Lead", "Shapes brands, interfaces and user journeys with a focus on accessibility.", ["UX/UI", "Figma", "Branding", "Accessibility"]],
+        ["Muhammad Awaab", "Growth and Commerce", "Launches online stores and grows them with search and paid campaigns.", ["Shopify", "WordPress", "SEO", "Ads"]]];
+        const SKILLS = [["Web and application development", 95], ["UX and UI design", 92], ["E-commerce platforms", 90], ["Digital marketing and SEO", 86], ["Game development", 78], ["Cloud and hosting", 84]];
+        const VAL = [["Clarity", "Plain language, honest timelines and regular updates."], ["Quality", "Clean code, tested layouts and accessible interfaces."], ["Ownership", "You keep your files, domains and accounts."]];
+        const SV = [["🖥", "Web design", "Responsive, brand-aligned websites that load quickly."], ["🧭", "Experience design", "Research, wireframes and prototypes for intuitive journeys."], ["⚙", "Web and application development", "Custom sites, dashboards and mobile apps."], ["🎮", "Game development", "2D and 3D games for web, mobile and desktop."], ["🛒", "E-commerce", "Store setup, theme work and payment integration."], ["📣", "Digital marketing", "Social media, email and paid campaigns."], ["🎨", "Graphic design", "Logos, brand kits, social and print material."], ["♿", "Accessibility", "WCAG audits and fixes for inclusive products."], ["☁", "Hosting and cloud management", "Deployment, monitoring, backups and scaling."], ["📈", "SEO and analytics", "Technical SEO, tracking and monthly reports."], ["🛠", "Maintenance and support", "Updates, security patches and priority fixes."]];
+        const PJ = [["Northwind Store", "E-commerce", "Shopify storefront concept with a custom theme and simplified checkout.", "Shopify, Liquid"], ["Pulse Fitness App", "Apps", "Cross-platform booking and workout tracking app concept.", "React Native"], ["Harbor Law Firm", "Web", "Corporate website concept with an accessible case study library.", "WordPress"], ["Block Runner", "Games", "Browser arcade game concept with an online leaderboard.", "JavaScript, Canvas"], ["Fresh Basket", "E-commerce", "BigCommerce grocery store concept with subscription options.", "BigCommerce"], ["Lumen Studio", "Design", "Example brand identity and marketing kit.", "Illustrator, Figma"], ["Orbit Analytics", "Web", "Dashboard concept for sales and traffic reporting.", "React, D3"], ["Green Leaf Café", "Marketing", "Example local search and social campaign.", "SEO, Meta Ads"]];
+        const CASES = [
+            ["Make product discovery and checkout feel effortless.", "A focused storefront refresh, performance review, and streamlined purchase journey.", "A clearer mobile-first shopping experience with a more maintainable theme."],
+            ["Help members manage classes and stay engaged between visits.", "A cross-platform booking flow, account area, and workout tracking experience.", "A consistent journey from finding a class to managing a booking."],
+            ["Make complex legal expertise easier to navigate.", "An accessible information architecture, readable case library, and editor-friendly CMS.", "A flexible publishing foundation and clearer routes to contact the firm."],
+            ["Build a lightweight arcade game that feels at home in a browser.", "Responsive canvas gameplay, score tracking, and a simple leaderboard experience.", "A fast-loading game loop designed for keyboard and touch input."],
+            ["Support repeat grocery orders and flexible subscriptions.", "Catalog structure, subscription options, and a clear checkout for a specialist retailer.", "A simpler way to discover staples and manage recurring purchases."],
+            ["Bring a creative studio's visual system together.", "A reusable identity system, typography, color, and practical campaign templates.", "Consistent brand assets that can be used across digital touchpoints."],
+            ["Turn scattered reporting into a useful operational view.", "A dashboard concept with prioritized metrics, filters, and responsive charts.", "A consolidated view designed to support faster day-to-day decisions."],
+            ["Help local customers find a neighborhood café online.", "Technical search review, local listing improvements, and a practical content plan.", "A more consistent local presence with clearer paths to visit or get in touch."]
+        ];
+        const TESTIMONIALS = [
+            ["“The process was organized from the first conversation. We always knew what was happening and what we needed to review.”", "Example client", "Product lead"],
+            ["“The handover was thoughtful. We received the files, access, and guidance we needed to keep moving.”", "Example client", "Small business owner"],
+            ["“They explained trade-offs in plain language and kept the work focused on the outcomes that mattered.”", "Example client", "Operations manager"]
+        ];
+        const CE = [["WordPress", "Developer Certification", "WP"], ["Shopify", "Partner Certification", "SH"], ["BigCommerce", "Developer Certification", "BC"], ["Wix", "Studio Partner", "WX"], ["Webflow", "Expert Certification", "WF"], ["Google", "Analytics", "GA"], ["Google", "Ads Search", "GAds"], ["Meta", "Blueprint Marketing", "MB"], ["HubSpot", "Inbound Marketing", "HS"], ["AWS", "Cloud Practitioner", "AWS"], ["Microsoft", "Azure Fundamentals", "AZ"], ["Unity", "Certified Associate", "UN"]];
+        const PR = ["Discovery and alignment", "Scope, milestones and proposal", "Design and prototype", "Build, review and quality assurance", "Launch, handover and support"];
+        const PROCESS = [
+            ["01 · Discover", "We map the audience, business goal, constraints, existing systems, and measures of success. You receive a concise written brief and a list of open questions."],
+            ["02 · Define", "We agree deliverables, exclusions, owners, milestones, review windows, and acceptance criteria before build work begins."],
+            ["03 · Design", "We prototype important user journeys and validate direction early. Feedback is grouped into clear decisions rather than scattered comments."],
+            ["04 · Deliver", "Work is shared in reviewable increments. We test responsive behavior, accessibility basics, content, and the agreed acceptance criteria."],
+            ["05 · Handover", "You receive the final source and design files, account access, deployment notes, and practical guidance for the next person maintaining the work."]
+        ];
+        const QUALITY = [
+            ["Definition of done", "Each milestone has an agreed reviewable outcome and acceptance criteria."],
+            ["Accessible interaction", "Keyboard, focus, semantics, contrast, and reduced-motion behavior are considered throughout."],
+            ["Reliable handoff", "Source, design assets, credentials ownership, and deployment documentation are part of delivery."],
+            ["Change control", "New requests are estimated and approved before they affect scope, cost, or timeline."]
+        ];
+        const PLANNER_SERVICES = [
+            ["website", "Website", "Marketing site, content, or redesign", 2500, 8000],
+            ["commerce", "E-commerce", "Online store, catalog, or checkout", 3500, 12000],
+            ["application", "Web application", "Dashboard, SaaS, or customer portal", 6000, 20000],
+            ["design", "Product design", "Research, UX, UI, and prototypes", 1800, 7500],
+            ["growth", "Growth and analytics", "SEO, conversion, measurement, or campaigns", 1200, 6000],
+            ["support", "Audit or ongoing support", "Review, improvements, and maintenance", 800, 4500]
+        ];
+        const PLANNER_FEATURES = [
+            ["content", "Content migration", "Existing pages, products, or data need to move.", 400, 1400],
+            ["accounts", "User accounts", "Sign-in, roles, or a member area.", 900, 3200],
+            ["payments", "Payments and billing", "Checkout, subscriptions, or invoices.", 700, 2600],
+            ["integrations", "Third-party integrations", "Connect an existing CRM, API, or service.", 500, 2200],
+            ["multilingual", "Multiple languages", "Support for localized content and journeys.", 600, 2400],
+            ["accessibility", "Accessibility review", "A focused audit and remediation pass.", 500, 1800],
+            ["analytics", "Analytics setup", "Events, dashboards, or conversion tracking.", 350, 1300],
+            ["training", "Team training", "Documentation and a handover session.", 250, 900]
+        ];
+        const STORAGE = { saved: "td:saved-projects", planner: "td:planner-draft", enquiry: "td:enquiry-draft" };
+        const FQ = [["How soon can you start?", "Most projects start within a week of approving the proposal."], ["Do we own the final work?", "Yes. All files, code and accounts are transferred to you on final payment."], ["Can I hire a single team member?", "Yes. Choose “Hire a team member” in the form and tell us the role."], ["Which payment methods do you accept?", "Bank transfer, major platforms and agreed milestone payments."]];
+
+        $$(".cn").forEach(e => e.textContent = NAME); $("#yr").textContent = new Date().getFullYear();
+        $("#ldn").innerHTML = [...NAME].map((c, i) => `<span style="animation-delay:${i * 60}ms">${c == " " ? "&nbsp;" : c}</span>`).join("");
+        setTimeout(() => $("#ld").classList.add("x"), 1900);
+
+        /* theme and palette */
+        const R = document.documentElement, st = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k) } catch (e) { console.warn("Browser storage is unavailable.", e); return null } };
+        function applyPaletteColors() {
+            const palette = PAL[(Number(R.dataset.p) || 1) - 1] || PAL[0];
+            const dark = R.dataset.theme == "dark";
+            R.style.setProperty("--pr", dark ? palette[3] : palette[1]);
+            R.style.setProperty("--ac", dark ? palette[4] : palette[2]);
+            $("#palette-preview").innerHTML = `<i style="background:${dark ? palette[3] : palette[1]}"></i><i style="background:${dark ? palette[4] : palette[2]}"></i>`;
+        }
+        function setT(t) {
+            R.dataset.theme = t;
+            $("#tm").textContent = t == "dark" ? "☀" : "☾";
+            $("#tm").setAttribute("aria-label", t == "dark" ? "Switch to light theme" : "Switch to dark theme");
+            st("t", t);
+            applyPaletteColors();
+        }
+        function setP(p) {
+            const index = Number(p);
+            if (!Number.isInteger(index) || index < 1 || index > PAL.length) return;
+            R.dataset.p = String(index);
+            $$(".palette-option").forEach(button => button.setAttribute("aria-pressed", button.dataset.p == index));
+            applyPaletteColors();
+            st("p", index);
+        }
+        function setEffect(effect) {
+            if (!EFFECTS.some(item => item[0] == effect)) return;
+            R.dataset.effect = effect;
+            $$(".effect-option").forEach(button => button.setAttribute("aria-pressed", button.dataset.effect == effect));
+            st("effect", effect);
+        }
+        function setPaletteMenu(open) {
+            $("#palette-menu").hidden = !open;
+            $("#palette-toggle").setAttribute("aria-expanded", open);
+        }
+        $("#pal").innerHTML = PAL.map((palette, index) =>
+            `<button class="palette-option" type="button" data-p="${index + 1}" aria-pressed="false" aria-label="${palette[0]} palette" title="${palette[0]}">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,${palette[1]} 50%,${palette[2]} 50%)"></span>
+                <span>${palette[0]}</span>
+            </button>`
+        ).join("");
+        $("#effects").innerHTML = EFFECTS.map(effect =>
+            `<button class="effect-option" type="button" data-effect="${effect[0]}" aria-pressed="false">${effect[1]}</button>`
+        ).join("");
+        $("#palette-toggle").onclick = () => setPaletteMenu($("#palette-menu").hidden);
+        $("#pal").onclick = e => {
+            const button = e.target.closest("[data-p]");
+            if (!button) return;
+            setP(button.dataset.p);
+            setPaletteMenu(false);
+            $("#palette-toggle").focus();
+        };
+        $("#effects").onclick = e => {
+            const button = e.target.closest("[data-effect]");
+            if (!button) return;
+            setEffect(button.dataset.effect);
+        };
+        document.addEventListener("click", e => {
+            if (!e.target.closest("#palette-control")) setPaletteMenu(false);
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key == "Escape" && !$("#palette-menu").hidden) {
+                setPaletteMenu(false);
+                $("#palette-toggle").focus();
+            }
+        });
+        $("#tm").onclick = () => setT(R.dataset.theme == "dark" ? "light" : "dark");
+        setP(st("p") || "1");
+        setT(st("t") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+        setEffect(st("effect") || "solid");
+
+        /* navigation */
+        $("#nv").innerHTML = TABS.map(t => `<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join("");
+        $("#fn").innerHTML = TABS.map(t => `<a href="#${t[0]}">${t[1]}</a>`).join("");
+        function go() {
+            let h = (location.hash || "#home").slice(1); const v = document.getElementById(h); if (!v || !v.classList.contains("view")) h = "home";
+            $$(".view").forEach(v => v.hidden = v.id != h);
+            $$("[data-t]").forEach(a => {
+                const active = a.dataset.t == h;
+                a.classList.toggle("on", active);
+                if (active) a.setAttribute("aria-current", "page");
+                else a.removeAttribute("aria-current");
+            });
+            scrollTo(0, 0);
+            const currentTab = TABS.find(t => t[0] == h);
+            document.title = `${currentTab ? currentTab[1] : h == "process" ? "Process" : h} – ${NAME}`;
+            if (h == "home") count(); if (h == "team") setTimeout(() => $$(".bar i").forEach(i => i.style.width = i.dataset.w + "%"), 50)
+        }
+        addEventListener("hashchange", go);
+        document.addEventListener("click", e => { const a = e.target.closest("a.soon"); if (a) e.preventDefault() });
+
+        function count() { $$("[data-n]").forEach(el => { const n = +el.dataset.n, s = el.dataset.s || ""; let t0; const f = t => { t0 = t0 || t; const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(n * p) + (p == 1 ? s : ""); p < 1 && requestAnimationFrame(f) }; requestAnimationFrame(f) }) }
+
+        /* charts (inline SVG) */
+        const Y = [["2021", 8], ["2022", 19], ["2023", 27], ["2024", 33], ["2025", 41], ["2026", 38]], mx = 45;
+        $("#c1").innerHTML = `<svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Projects per year">` + Y.map((d, i) => { const h = d[1] / mx * 140, x = 20 + i * 56; return `<rect x="${x}" y="${160 - h}" width="36" height="${h}" rx="3" fill="var(--pr)"/><text x="${x + 18}" y="${154 - h}" text-anchor="middle">${d[1]}</text><text x="${x + 18}" y="180" text-anchor="middle">${d[0]}</text>` }).join("") + `<line x1="10" x2="350" y1="160" y2="160" stroke="var(--ln)"/></svg>`;
+        const MIX = [["Web and apps", 34], ["E-commerce", 26], ["Design", 16], ["Marketing", 14], ["Games", 10]], CL = ["var(--pr)", "var(--ac)", "#6b9a8a", "#8a7fb0", "#c9a0a0"]; let o = 0;
+        $("#c2").innerHTML = `<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 100 100" width="150" role="img" aria-label="Service mix" style="transform:rotate(-90deg)">` + MIX.map((m, i) => { const l = m[1] * 2.513, r = `<circle cx="50" cy="50" r="40" fill="none" stroke="${CL[i]}" stroke-width="18" stroke-dasharray="${l} 251.3" stroke-dashoffset="${-o}"/>`; o += l; return r }).join("") + `</svg><div>` + MIX.map((m, i) => `<div style="font-size:14px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${CL[i]};margin-right:8px"></span>${m[0]} – ${m[1]}%</div>`).join("") + `</div></div>`;
+
+        /* content */
+        $("#pr").innerHTML = PR.map((p, i) => `<div class="sp"><b>${i + 1}</b><div style="padding-top:3px">${p}</div></div>`).join("");
+        $("#pf").innerHTML = ["WordPress", "Shopify", "BigCommerce", "Wix", "Webflow", "WooCommerce", "Magento", "Unity", "AWS", "Google Cloud"].map(p => `<span>${p}</span>`).join("");
+        $("#tg").innerHTML = TEAM.map(t => `<div class="c"><div class="av">${t[0].split(" ").slice(1).map(x => x[0]).join("") + t[0][0]}</div><h3>${t[0]}</h3><div class="bd">${t[1]}</div><p style="margin-top:6px">${t[2]}</p><div class="tg">${t[3].map(s => `<span>${s}</span>`).join("")}</div><div class="lk"><a class="soon" href="#">LinkedIn</a><a class="soon" href="#">Portfolio</a><a href="#hire">Hire</a></div></div>`).join("");
+        $("#sk").innerHTML = SKILLS.map(s => `<div class="bar"><div><span>${s[0]}</span><span>${s[1]}%</span></div><u><i data-w="${s[1]}"></i></u></div>`).join("");
+        $("#va").innerHTML = VAL.map(v => `<div class="c"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join("");
+        $("#sv").innerHTML = SV.map(s => `<div class="c"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><a class="more" href="#hire">Request this service</a></div>`).join("");
+        $("#cg").innerHTML = CE.map(c => `<div class="c"><div class="cb">${c[2]}</div><h3>${c[0]}</h3><p>${c[1]}</p><a class="more soon" href="#">Verify credential</a></div>`).join("");
+        $("#fq").innerHTML = FQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+        let toastTimer;
+        function notify(message) {
+            const el = $("#toast");
+            el.textContent = message;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+        }
+        function readJSON(key, fallback) {
+            try {
+                const raw = st(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (error) {
+                return fallback;
+            }
+        }
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        const CATS = ["All", ...new Set(PJ.map(p => p[1]))];
+        let cur = "All", savedOnly = false;
+        let savedProjects = readJSON(STORAGE.saved, []);
+        if (!Array.isArray(savedProjects)) savedProjects = [];
+        function updateSavedCount() {
+            $("#saved-count").textContent = savedProjects.length;
+        }
+        function projectCard(p, i) {
+            const saved = savedProjects.includes(i);
+            return `<article class="c pj" data-i="${i}">
+                <button class="save-project" type="button" data-save="${i}" aria-label="${saved ? "Remove " + p[0] + " from" : "Save " + p[0] + " to"} saved projects" aria-pressed="${saved}">${saved ? "★" : "☆"}</button>
+                <div class="th" style="background:linear-gradient(${120 + i * 25}deg,var(--pr),var(--ac))" aria-hidden="true">${escapeHTML(p[0][0])}</div>
+                <div class="bd">${escapeHTML(p[1])}</div><h3>${escapeHTML(p[0])}</h3>
+                <p>${escapeHTML(p[2])}</p>
+                <div class="tg">${p[3].split(", ").map(tool => `<span>${escapeHTML(tool)}</span>`).join("")}</div>
+                <button class="more" type="button" data-open-case="${i}">View case study →</button>
+            </article>`;
+        }
+        function pjs() {
+            const query = $("#portfolio-search").value.trim().toLowerCase();
+            const sort = $("#portfolio-sort").value;
+            $("#fl").innerHTML = CATS.map(category => `<button class="${category == cur ? "on" : ""}" data-c="${escapeHTML(category)}" aria-pressed="${category == cur}">${escapeHTML(category)}</button>`).join("");
+            let projects = PJ.map((project, index) => ({ project, index })).filter(({ project, index }) => {
+                const matchesCategory = cur == "All" || project[1] == cur;
+                const matchesSaved = !savedOnly || savedProjects.includes(index);
+                const matchesQuery = !query || project.join(" ").toLowerCase().includes(query);
+                return matchesCategory && matchesSaved && matchesQuery;
+            });
+            if (sort == "az") projects.sort((a, b) => a.project[0].localeCompare(b.project[0]));
+            if (sort == "category") projects.sort((a, b) => a.project[1].localeCompare(b.project[1]) || a.project[0].localeCompare(b.project[0]));
+            $("#pg").innerHTML = projects.length
+                ? projects.map(({ project, index }) => projectCard(project, index)).join("")
+                : `<div class="empty-state"><h3>No matching projects</h3><p>Try a different search, category, or saved-project filter.</p></div>`;
+            $("#saved-toggle").setAttribute("aria-pressed", savedOnly);
+            updateSavedCount();
+        }
+        $("#portfolio-search").addEventListener("input", pjs);
+        $("#portfolio-sort").addEventListener("change", pjs);
+        $("#fl").onclick = e => {
+            if (e.target.dataset.c) {
+                cur = e.target.dataset.c;
+                pjs();
+            }
+        };
+        $("#saved-toggle").onclick = () => {
+            savedOnly = !savedOnly;
+            pjs();
+        };
+        $("#pg").onclick = e => {
+            const save = e.target.closest("[data-save]");
+            if (save) {
+                const index = Number(save.dataset.save);
+                savedProjects = savedProjects.includes(index)
+                    ? savedProjects.filter(saved => saved !== index)
+                    : [...savedProjects, index];
+                st(STORAGE.saved, JSON.stringify(savedProjects));
+                pjs();
+                notify(savedProjects.includes(index) ? "Project saved on this device." : "Project removed from saved items.");
+                return;
+            }
+            const open = e.target.closest("[data-open-case]");
+            if (open) openCase(Number(open.dataset.openCase));
+        };
+        function openCase(index) {
+            const project = PJ[index], detail = CASES[index];
+            $("#dg").innerHTML = `<button class="ib modal-close" type="button" data-close-dialog aria-label="Close case study">×</button>
+                <div class="eyebrow">${escapeHTML(project[1])} · Example case study</div>
+                <h3 id="project-title">${escapeHTML(project[0])}</h3>
+                <p>${escapeHTML(project[2])}</p>
+                <div class="case-grid">
+                    <div class="c"><h4>Goal</h4><p>${escapeHTML(detail[0])}</p></div>
+                    <div class="c"><h4>Approach</h4><p>${escapeHTML(detail[1])}</p></div>
+                    <div class="c"><h4>Outcome direction</h4><p>${escapeHTML(detail[2])}</p></div>
+                    <div class="c"><h4>Tools and platform</h4><p>${escapeHTML(project[3])}</p></div>
+                </div>
+                <p class="form-note" style="margin-top:14px">Portfolio content is illustrative template copy. Replace it with verified project details and obtain client approval before publishing.</p>
+                <div class="inline-actions"><button class="b o" type="button" data-close-dialog>Close</button><a class="b" href="#hire">Discuss similar work</a></div>`;
+            $("#dg").showModal();
+        }
+        $("#dg").onclick = e => {
+            if (e.target == $("#dg") || e.target.closest("[data-close-dialog]")) $("#dg").close();
+        };
+        $("#dg").addEventListener("click", e => {
+            const link = e.target.closest('a[href="#hire"]');
+            if (link) $("#dg").close();
+        });
+        $("#dg").addEventListener("keydown", e => {
+            if (e.key == "Escape") $("#dg").close();
+        });
+        pjs();
+        $("#featured-projects").innerHTML = PJ.slice(0, 3).map((project, index) =>
+            `<article class="c"><div class="eyebrow">${escapeHTML(project[1])}</div><h3>${escapeHTML(project[0])}</h3><p>${escapeHTML(project[2])}</p><button class="more" type="button" data-featured-case="${index}">Explore project →</button></article>`
+        ).join("");
+        $("#featured-projects").onclick = e => {
+            const button = e.target.closest("[data-featured-case]");
+            if (button) openCase(Number(button.dataset.featuredCase));
+        };
+        $("#testimonials").innerHTML = TESTIMONIALS.map(quote =>
+            `<article class="c quote"><blockquote>${escapeHTML(quote[0])}</blockquote><footer><strong>${escapeHTML(quote[1])}</strong> · ${escapeHTML(quote[2])}</footer></article>`
+        ).join("");
+        $("#process-details").innerHTML = PROCESS.map((phase, index) =>
+            `<article class="c"><div class="eyebrow">${escapeHTML(phase[0])}</div><p>${escapeHTML(phase[1])}</p></article>`
+        ).join("");
+        $("#quality-gates").innerHTML = QUALITY.map(item =>
+            `<article class="c"><h3>${escapeHTML(item[0])}</h3><p>${escapeHTML(item[1])}</p></article>`
+        ).join("");
+
+        /* Project planner */
+        const plannerSteps = $$(".planner-step");
+        let plannerStep = 0;
+        $("#planner-services").innerHTML = PLANNER_SERVICES.map((service, index) =>
+            `<label class="choice"><input type="radio" name="planner-service" value="${service[0]}" ${index == 0 ? "checked" : ""}><span><strong>${escapeHTML(service[1])}</strong><small>${escapeHTML(service[2])}</small></span></label>`
+        ).join("");
+        $("#planner-features").innerHTML = PLANNER_FEATURES.map(feature =>
+            `<label class="choice"><input type="checkbox" name="planner-feature" value="${feature[0]}"><span><strong>${escapeHTML(feature[1])}</strong><small>${escapeHTML(feature[2])}</small></span></label>`
+        ).join("");
+        function plannerValues() {
+            return {
+                service: $('input[name="planner-service"]:checked')?.value || PLANNER_SERVICES[0][0],
+                features: $$('input[name="planner-feature"]:checked').map(input => input.value),
+                title: $("#planner-name").value.trim(),
+                timeline: $("#planner-timeline").value,
+                budget: $("#planner-budget").value,
+                context: $("#planner-context").value.trim()
+            };
+        }
+        function plannerPrice(values) {
+            const service = PLANNER_SERVICES.find(item => item[0] == values.service) || PLANNER_SERVICES[0];
+            const additions = PLANNER_FEATURES.filter(item => values.features.includes(item[0]));
+            const min = service[3] + additions.reduce((total, item) => total + item[3], 0);
+            const max = service[4] + additions.reduce((total, item) => total + item[4], 0);
+            return { min, max };
+        }
+        function plannerSummary() {
+            const values = plannerValues();
+            const service = PLANNER_SERVICES.find(item => item[0] == values.service) || PLANNER_SERVICES[0];
+            const selected = PLANNER_FEATURES.filter(item => values.features.includes(item[0]));
+            const timeline = $("#planner-timeline").selectedOptions[0].textContent;
+            const budget = $("#planner-budget").selectedOptions[0].textContent;
+            const range = plannerPrice(values);
+            const money = amount => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
+            $("#planner-summary").innerHTML = `<p><strong>Project:</strong> ${escapeHTML(values.title || "Untitled project")}</p>
+                <p><strong>Type:</strong> ${escapeHTML(service[1])}</p>
+                <p><strong>Priorities:</strong> ${selected.length ? selected.map(item => escapeHTML(item[1])).join(", ") : "To be decided"}</p>
+                <p><strong>Timeline:</strong> ${escapeHTML(timeline)} · <strong>Budget:</strong> ${escapeHTML(budget)}</p>
+                ${values.context ? `<p><strong>Context:</strong> ${escapeHTML(values.context)}</p>` : ""}`;
+            $("#planner-estimate").innerHTML = `<div class="c metric-card"><h4>Indicative planning range</h4><strong>${money(range.min)}–${money(range.max)}</strong><p>USD · scope-based estimate, not a quote</p></div>
+                <div class="c metric-card"><h4>Next step</h4><strong>Discovery</strong><p>Confirm goals, unknowns, constraints, and acceptance criteria together.</p></div>`;
+        }
+        function showPlannerStep(step) {
+            plannerStep = Math.max(0, Math.min(step, plannerSteps.length - 1));
+            plannerSteps.forEach((section, index) => section.hidden = index != plannerStep);
+            $("#planner-indicator").innerHTML = ["Service", "Priorities", "Constraints", "Brief"].map((label, index) =>
+                `<span class="${index == plannerStep ? "current" : ""}" ${index == plannerStep ? 'aria-current="step"' : ""}>${index + 1}. ${label}</span>`
+            ).join("");
+            $("#planner-back").disabled = plannerStep == 0;
+            $("#planner-back").style.visibility = plannerStep == 0 ? "hidden" : "visible";
+            $("#planner-next").textContent = plannerStep == plannerSteps.length - 1 ? "Start over" : "Continue";
+            $("#planner-step-label").textContent = `Step ${plannerStep + 1} of ${plannerSteps.length}`;
+            if (plannerStep == plannerSteps.length - 1) plannerSummary();
+        }
+        function getPlannerDraft() {
+            const values = plannerValues();
+            return JSON.stringify({ ...values, step: plannerStep });
+        }
+        function restorePlannerDraft() {
+            const draft = readJSON(STORAGE.planner, null);
+            if (!draft || typeof draft != "object") return;
+            const serviceInput = $$('input[name="planner-service"]').find(input => input.value == draft.service);
+            if (serviceInput) serviceInput.checked = true;
+            (Array.isArray(draft.features) ? draft.features : []).forEach(value => {
+                const input = $$('input[name="planner-feature"]').find(option => option.value == value);
+                if (input) input.checked = true;
+            });
+            $("#planner-name").value = typeof draft.title == "string" ? draft.title.slice(0, 80) : "";
+            $("#planner-timeline").value = draft.timeline || "flexible";
+            $("#planner-budget").value = draft.budget || "unknown";
+            $("#planner-context").value = typeof draft.context == "string" ? draft.context.slice(0, 1200) : "";
+            showPlannerStep(Number.isInteger(draft.step) ? draft.step : 0);
+        }
+        $("#planner-next").onclick = () => showPlannerStep(plannerStep == plannerSteps.length - 1 ? 0 : plannerStep + 1);
+        $("#planner-back").onclick = () => showPlannerStep(plannerStep - 1);
+        $("#planner-form").addEventListener("change", () => {
+            if (plannerStep == plannerSteps.length - 1) plannerSummary();
+        });
+        $("#planner-save").onclick = () => {
+            st(STORAGE.planner, getPlannerDraft());
+            notify("Project planner draft saved on this device.");
+        };
+        function downloadText(filename, content, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        $("#planner-download").onclick = () => {
+            const values = plannerValues();
+            const service = PLANNER_SERVICES.find(item => item[0] == values.service) || PLANNER_SERVICES[0];
+            const selected = PLANNER_FEATURES.filter(item => values.features.includes(item[0])).map(item => item[1]);
+            const range = plannerPrice(values);
+            const brief = {
+                title: values.title || "Untitled project",
+                service: service[1],
+                priorities: selected,
+                timeline: $("#planner-timeline").selectedOptions[0].textContent,
+                budget: $("#planner-budget").selectedOptions[0].textContent,
+                context: values.context,
+                indicativePlanningRangeUSD: { minimum: range.min, maximum: range.max },
+                disclaimer: "Illustrative planning estimate only; not a quote or offer. Confirm scope and fees in a written proposal."
+            };
+            downloadText("project-brief.json", JSON.stringify(brief, null, 2), "application/json");
+            notify("Your project brief was downloaded.");
+        };
+        $("#planner-email").onclick = () => {
+            const values = plannerValues();
+            const service = PLANNER_SERVICES.find(item => item[0] == values.service) || PLANNER_SERVICES[0];
+            const selected = PLANNER_FEATURES.filter(item => values.features.includes(item[0])).map(item => item[1]);
+            $("#m").value = [
+                `Project: ${values.title || "Untitled project"}`,
+                `Type: ${service[1]}`,
+                `Priorities: ${selected.length ? selected.join(", ") : "To be decided"}`,
+                `Timeline: ${$("#planner-timeline").selectedOptions[0].textContent}`,
+                `Budget: ${$("#planner-budget").selectedOptions[0].textContent}`,
+                values.context ? `Context: ${values.context}` : ""
+            ].filter(Boolean).join("\n");
+            $("#message-count").textContent = `${$("#m").value.length} / 3000 characters`;
+            $("#m").dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        restorePlannerDraft();
+        showPlannerStep(plannerStep);
+
+        /* Keyboard-accessible quick navigation */
+        const cmdEntries = [
+            ...TABS.map(tab => ({ label: tab[1], detail: "Page", href: `#${tab[0]}` })),
+            ...PJ.map((project, index) => ({ label: project[0], detail: `Project · ${project[1]}`, project: index }))
+        ];
+        function renderCommands(query) {
+            const matches = cmdEntries.filter(entry => `${entry.label} ${entry.detail}`.toLowerCase().includes(query.trim().toLowerCase()));
+            $("#cmd-results").innerHTML = matches.length
+                ? matches.map((entry, index) => `<button class="cmd-item" type="button" data-command-index="${cmdEntries.indexOf(entry)}" ${index == 0 ? 'aria-current="true"' : ""}><span>${escapeHTML(entry.label)}</span><small>${escapeHTML(entry.detail)}</small></button>`).join("")
+                : `<p class="empty-state">No pages or projects found.</p>`;
+        }
+        function openCommands() {
+            $("#cmd").showModal();
+            $("#cmd-search").value = "";
+            renderCommands("");
+            $("#cmd-search").focus();
+        }
+        $("#cmd-open").onclick = openCommands;
+        $("#cmd-close").onclick = () => $("#cmd").close();
+        $("#cmd-search").addEventListener("input", e => renderCommands(e.target.value));
+        $("#cmd-results").onclick = e => {
+            const button = e.target.closest("[data-command-index]");
+            if (!button) return;
+            const entry = cmdEntries[Number(button.dataset.commandIndex)];
+            $("#cmd").close();
+            if (entry.project !== undefined) openCase(entry.project);
+            else location.hash = entry.href;
+        };
+        $("#cmd").onclick = e => {
+            if (e.target == $("#cmd")) $("#cmd").close();
+        };
+        document.addEventListener("keydown", e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() == "k") {
+                e.preventDefault();
+                if ($("#cmd").open) $("#cmd").close();
+                else openCommands();
+            }
+        });
+
+        function saveEnquiryDraft() {
+            const draft = {
+                name: $("#n").value,
+                email: $("#e").value,
+                intent: $("#t").value,
+                budget: $("#bu").value,
+                message: $("#m").value
+            };
+            st(STORAGE.enquiry, JSON.stringify(draft));
+        }
+        function updateMessageCount() {
+            const length = $("#m").value.length;
+            $("#message-count").textContent = `${length} / 3000 characters${length < 20 ? " · Please share at least 20 characters." : ""}`;
+        }
+        const enquiryDraft = readJSON(STORAGE.enquiry, null);
+        if (enquiryDraft && typeof enquiryDraft == "object") {
+            $("#n").value = typeof enquiryDraft.name == "string" ? enquiryDraft.name.slice(0, 120) : "";
+            $("#e").value = typeof enquiryDraft.email == "string" ? enquiryDraft.email.slice(0, 254) : "";
+            $("#t").value = enquiryDraft.intent || $("#t").options[0].value;
+            $("#bu").value = enquiryDraft.budget || $("#bu").options[0].value;
+            $("#m").value = typeof enquiryDraft.message == "string" ? enquiryDraft.message.slice(0, 3000) : "";
+        }
+        $("#fm").addEventListener("input", e => {
+            if (e.target.id == "m") updateMessageCount();
+            saveEnquiryDraft();
+        });
+        $("#fm").addEventListener("change", saveEnquiryDraft);
+        $("#clear-draft").onclick = () => {
+            try {
+                localStorage.removeItem(STORAGE.enquiry);
+            } catch (error) {
+                console.warn("Could not clear the saved enquiry draft.", error);
+                notify("The saved draft could not be cleared. Check this browser's storage settings.");
+                return;
+            }
+            $("#fm").reset();
+            updateMessageCount();
+            $("#ok").style.display = "none";
+            $("#er").textContent = "";
+            notify("Saved enquiry draft cleared.");
+        };
+        $("#fm").onsubmit = e => {
+            e.preventDefault();
+            const form = $("#fm"), name = $("#n").value.trim(), email = $("#e").value.trim(), details = $("#m").value.trim();
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                $("#er").textContent = "Complete the required fields, use a valid email, and confirm contact consent.";
+                return;
+            }
+            if (details.length < 20) {
+                $("#er").textContent = "Please provide at least 20 characters of project detail so we can respond usefully.";
+                $("#m").focus();
+                return;
+            }
+            $("#er").textContent = "";
+            const subject = `${$("#t").value} – ${name}`;
+            const body = `${details}\n\nBudget: ${$("#bu").value}\nReply to: ${email}`;
+            location.href = `mailto:hello@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            $("#ok").style.display = "block";
+        };
+        updateMessageCount();
+        go();
+    </script>
+</body>
+
+</html>
